@@ -1,25 +1,29 @@
 package com.example.taxibrousse.model;
 import jakarta.persistence.*;
-
 @Entity
 @Table(name = "reservation_place")
-@IdClass(ReservationPlaceId.class)
 public class ReservationPlace {
 
-    // 🔑 FK vers PLACES
     @Id
-    @ManyToOne
-    @JoinColumn(name = "id")
-    private Places places;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-    // 🔑 FK vers RESERVATION
-    @Id
     @ManyToOne
-    @JoinColumn(name = "id_1")
+    @JoinColumn(name = "reservation_id", nullable = false)
     private Reservation reservation;
 
+    @ManyToOne
+    @JoinColumn(name = "place_id", nullable = false)
+    private Places places;
+
+    // constructeurs
     public ReservationPlace() {}
 
+    public ReservationPlace(Reservation reservation, Places place) {
+        this.reservation = reservation;
+        this.places = place;
+    }
+    
     public Places getPlaces() {
         return places;
     }

@@ -1,6 +1,7 @@
 package com.example.taxibrousse.model;
 
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -12,24 +13,22 @@ public class Paiement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(precision = 15, scale = 2)
     private BigDecimal montant;
 
     @Column(name = "date_paiement")
     private LocalDateTime datePaiement;
 
-    // TYPE PAYEMENT
+    // RELATION TYPE PAYEMENT
     @ManyToOne
     @JoinColumn(name = "id_1", nullable = false)
     private TypePayement typePayement;
 
-    // RESERVATION
+    // RELATION RESERVATION
     @ManyToOne
     @JoinColumn(name = "id_2", nullable = false)
     private Reservation reservation;
 
-    public Paiement() {}
-
+    // ===== GETTERS & SETTERS =====
     public Integer getId() {
         return id;
     }

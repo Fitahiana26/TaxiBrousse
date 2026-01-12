@@ -38,16 +38,18 @@ public class ReservationService {
     public Reservation creerReservation(
             Integer clientId,
             Integer voyageId,
-            List<Integer> placesIds
+            List<Integer> placeIds
     ) {
 
+        // 1️⃣ Charger le client
         Client client = clientRepository.findById(clientId)
                 .orElseThrow(() -> new RuntimeException("Client introuvable"));
 
+        // 2️⃣ Charger le voyage
         Voyage voyage = voyageRepository.findById(voyageId)
                 .orElseThrow(() -> new RuntimeException("Voyage introuvable"));
 
-        // 1️⃣ créer la réservation
+        // 3️⃣ Créer la réservation
         Reservation reservation = new Reservation();
         reservation.setClient(client);
         reservation.setVoyage(voyage);
@@ -55,36 +57,50 @@ public class ReservationService {
 
         reservationRepository.save(reservation);
 
-        // 2️⃣ lier les places
-        for (Integer placeId : placesIds) {
+        // 4️⃣ Réserver les places
+        for (Integer placeId : placeIds) {
 
             Places place = placesRepository.findById(placeId)
                     .orElseThrow(() -> new RuntimeException("Place introuvable"));
 
-            // 🔒 Vérifier disponibilité
-            boolean dejaReservee = reservationPlaceRepository
-                    .findByReservation_Voyage_Id(voyageId)
-                    .stream()
-                    .anyMatch(rp -> rp.getPlaces().getId().equals(placeId));
+            // 🔒 Vérifier si la place est déjà réservée pour ce voyage
+            boolean dejaReservee =
+                    reservationPlaceRepository.existsByReservation_Voyage_IdAndPlaces_Id(
+                            voyageId, placeId
+                    );
 
             if (dejaReservee) {
-                throw new RuntimeException("Place déjà réservée : " + place.getNumero_place());
+                throw new RuntimeException(
+                        "Place déjà réservée : " + place.getNumero_place()
+                );
             }
 
-            ReservationPlace rp = new ReservationPlace();
-            rp.setReservation(reservation);
-            rp.setPlaces(place);
+            // 5️⃣ Lier réservation ↔ place
+            ReservationPlace reservationPlace = new ReservationPlace();
+            reservationPlace.setReservation(reservation);
+            reservationPlace.setPlaces(place);
 
-            reservationPlaceRepository.save(rp);
+            reservationPlaceRepository.save(reservationPlace);
         }
 
         return reservation;
     }
 
     // =========================
-    // PLACES DÉJÀ RÉSERVÉES
+    // PLACES OCCUPÉES PAR VOYAGE
     // =========================
     public List<ReservationPlace> placesOccupees(Integer voyageId) {
         return reservationPlaceRepository.findByReservation_Voyage_Id(voyageId);
+    }
+
+    // =========================
+    // CRUD BASIQUE
+    // =========================
+    public List<Reservation> findAll() {
+        return reservationRepository.findAll();
+    }
+
+    public Reservation findById(Integer id) {
+        return reservationRepository.findById(id).orElse(null);
     }
 }

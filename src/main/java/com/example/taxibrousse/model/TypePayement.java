@@ -10,11 +10,9 @@ public class TypePayement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(length = 50)
     private String libelle;
 
-    public TypePayement() {}
-
+    // ===== GETTERS & SETTERS =====
     public Integer getId() {
         return id;
     }
