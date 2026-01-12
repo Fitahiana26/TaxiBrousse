@@ -1,0 +1,7 @@
+- [x] Remove @RestController from VoyageController.java
+- [x] Remove @RestController from VoitureController.java
+- [x] Remove @RestController from TrajetController.java
+- [x] Remove @RestController from ReservationController.java
+- [x] Remove @RestController from PeriodeFeteController.java
+- [x] Remove @RestController from PaiementController.java
+- [x] Remove @RestController from GareController.java

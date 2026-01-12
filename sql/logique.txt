@@ -1,0 +1,61 @@
+Chauffeur → lecture seule de ses voyages
+
+Caissier → réservations + paiements
+
+Chef de gare → vue globale
+
+
+
+SYSTÈME DE GESTION – TAXI-BROUSSE NATIONAL (MADAGASCAR)
+
+1. GÉNÉRALITÉS
+- Une gare gère plusieurs trajets.
+- Un trajet possède un prix normal fixe. Mais le prix change par rapport au place
+- Une voiture ne peut effectuer qu’un seul voyage actif à la fois.
+
+2. VOYAGE
+- Un voyage est défini par : trajet, voiture, date, heure de départ prévue.
+- L’heure de départ réelle est enregistrée uniquement au moment du départ.
+- Les états d’un voyage sont historisés (mouvement_voyage).
+
+3. VOITURE
+- Les informations de la voiture sont fixes.
+- Les changements d’état sont enregistrés dans mouvement_voiture.
+- Aucun état n’est écrasé.
+
+4. RÉSERVATION
+- Toute réservation se fait sur place par le caissier.
+- Une réservation est liée à un voyage et à une heure de départ choisie.
+- Une place est bloquée uniquement si un paiement est effectué.
+- Le statut d’une réservation est historisé.
+-Si on fais un resrvation le prix normale augment
+- 
+5. PAIEMENT
+- Le paiement peut être total ou partiel (avance).
+- Le pourcentage de l’avance est paramétrable.
+- Toute entrée d’argent doit être enregistrée.
+- Seul un caissier peut enregistrer un paiement.
+
+6. ABSENCE CLIENT
+- Si le client ne se présente pas au départ :
+  - la réservation devient expirée
+  - les montants payés ne sont pas remboursés (par défaut).
+
+7. PÉRIODE DE FÊTE
+- Une période de fête est définie par une date de début et de fin.
+- Une augmentation peut être un pourcentage ou un montant fixe.
+- Le prix effectif du voyage est calculé selon la période.
+- Le prix est figé au moment de la réservation.
+
+8. RECETTES
+- Les recettes sont calculées à partir des paiements confirmés.
+- Les recettes journalières servent uniquement au tableau de bord.
+
+PRINCIPE CLÉ :
+Tout état est historisé.
+Toute règle peut évoluer.
+Aucune donnée critique n’est supprimée ou écrasée.
+
+
+mvn clean install
+mvn spring-boot:run
